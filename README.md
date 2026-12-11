@@ -47,6 +47,15 @@ These are the **recorded notebook results before GGUF export**. The evaluator co
 
 For a quick live model check, load the sales CSV and ask **“What is the highest revenue?”** The released GGUF generated `SELECT MAX(revenue) FROM sheet` and returned **178,400**. Asked **“What is the sum of all units?”**, it returned **12,010**. These two checks are separate from the 30 questions below.
 
+## Limitations and next steps
+
+- **A query can run and still answer the wrong question.** For the top-revenue example, the model selected individual rows instead of summing revenue by region. Check generated filters, grouping and calculations against the question.
+- **Charts depend on the returned data.** The app charts supported result shapes with numeric values. A query that returns only text is shown as a table. A chart also needs its underlying SQL to be correct.
+- **Guided examples and live questions work differently.** Guided mode runs checked reference SQL and can replay a recorded model response. New questions require a configured Ollama model or a cloud provider.
+- **Data and evaluation have limits.** The app loads one CSV at a time. The saved benchmark uses 300 held-out questions and generated databases, with evaluator edge cases described above. The score does not establish accuracy on every spreadsheet.
+
+A possible next step is to test few-shot prompts on a separate set of questions and strengthen the evaluator before claiming an improvement. The effect of those prompts has not yet been measured here.
+
 ## Run your own questions
 
 1. Clone or download this repository. Install [Ollama](https://ollama.com/download) and start it. Download **askmysheet.gguf** from the [release](https://github.com/leolaleo/ask-my-spreadsheet/releases/tag/v1.0.0) and place it beside `model/Modelfile`.
