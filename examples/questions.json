@@ -1,0 +1,686 @@
+{
+  "budget": [
+    {
+      "question": "Total expenses by category where the total is more than 500",
+      "sql": "SELECT category, SUM(amount) AS total_expense FROM sheet WHERE type = 'expense' GROUP BY category HAVING SUM(amount) > 500 ORDER BY total_expense DESC, category",
+      "columns": [
+        "category",
+        "total_expense"
+      ],
+      "rows": [
+        [
+          "Rent",
+          4350
+        ],
+        [
+          "Groceries",
+          1606
+        ],
+        [
+          "Utilities",
+          555
+        ]
+      ]
+    },
+    {
+      "question": "Top 3 categories by total expense",
+      "sql": "SELECT category, SUM(amount) AS total_expense FROM sheet WHERE type = 'expense' GROUP BY category ORDER BY total_expense DESC, category LIMIT 3",
+      "columns": [
+        "category",
+        "total_expense"
+      ],
+      "rows": [
+        [
+          "Rent",
+          4350
+        ],
+        [
+          "Groceries",
+          1606
+        ],
+        [
+          "Utilities",
+          555
+        ]
+      ]
+    },
+    {
+      "question": "Net balance of total income minus total expenses",
+      "sql": "SELECT SUM(CASE WHEN type = 'income' THEN amount WHEN type = 'expense' THEN -amount ELSE 0 END) AS net_balance FROM sheet",
+      "columns": [
+        "net_balance"
+      ],
+      "rows": [
+        [
+          6113
+        ]
+      ]
+    },
+    {
+      "question": "Categories where average expense is above 200",
+      "sql": "SELECT category, ROUND(AVG(amount), 2) AS average_expense FROM sheet WHERE type = 'expense' GROUP BY category HAVING AVG(amount) > 200 ORDER BY average_expense DESC, category",
+      "columns": [
+        "category",
+        "average_expense"
+      ],
+      "rows": [
+        [
+          "Rent",
+          1450.0
+        ],
+        [
+          "Groceries",
+          321.2
+        ],
+        [
+          "Healthcare",
+          240.0
+        ],
+        [
+          "Insurance",
+          210.0
+        ]
+      ]
+    },
+    {
+      "question": "Percentage of total expenses spent on rent",
+      "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN LOWER(category) = 'rent' THEN amount ELSE 0 END) / NULLIF(SUM(amount), 0), 2) AS rent_percent FROM sheet WHERE type = 'expense'",
+      "columns": [
+        "rent_percent"
+      ],
+      "rows": [
+        [
+          56.96
+        ]
+      ]
+    },
+    {
+      "question": "Total expenses for each month ordered by month",
+      "sql": "SELECT strftime('%Y-%m', date) AS month, SUM(amount) AS total_expense FROM sheet WHERE type = 'expense' GROUP BY month ORDER BY month",
+      "columns": [
+        "month",
+        "total_expense"
+      ],
+      "rows": [
+        [
+          "2026-01",
+          2673
+        ],
+        [
+          "2026-02",
+          2536
+        ],
+        [
+          "2026-03",
+          2428
+        ]
+      ]
+    },
+    {
+      "question": "The category with the highest single expense",
+      "sql": "SELECT category, amount AS highest_expense FROM sheet WHERE type = 'expense' AND amount = (SELECT MAX(amount) FROM sheet WHERE type = 'expense') GROUP BY category, amount ORDER BY category",
+      "columns": [
+        "category",
+        "highest_expense"
+      ],
+      "rows": [
+        [
+          "Rent",
+          1450
+        ]
+      ]
+    },
+    {
+      "question": "Average expense per transaction by category ordered descending",
+      "sql": "SELECT category, ROUND(AVG(amount), 2) AS average_expense FROM sheet WHERE type = 'expense' GROUP BY category ORDER BY average_expense DESC, category",
+      "columns": [
+        "category",
+        "average_expense"
+      ],
+      "rows": [
+        [
+          "Rent",
+          1450.0
+        ],
+        [
+          "Groceries",
+          321.2
+        ],
+        [
+          "Healthcare",
+          240.0
+        ],
+        [
+          "Insurance",
+          210.0
+        ],
+        [
+          "Utilities",
+          185.0
+        ],
+        [
+          "Dining",
+          111.33
+        ],
+        [
+          "Transport",
+          75.67
+        ],
+        [
+          "Entertainment",
+          57.5
+        ]
+      ]
+    },
+    {
+      "question": "Count of expense transactions by category having more than two",
+      "sql": "SELECT category, COUNT(*) AS expense_transactions FROM sheet WHERE type = 'expense' GROUP BY category HAVING COUNT(*) > 2 ORDER BY expense_transactions DESC, category",
+      "columns": [
+        "category",
+        "expense_transactions"
+      ],
+      "rows": [
+        [
+          "Groceries",
+          5
+        ],
+        [
+          "Dining",
+          3
+        ],
+        [
+          "Rent",
+          3
+        ],
+        [
+          "Transport",
+          3
+        ],
+        [
+          "Utilities",
+          3
+        ]
+      ]
+    },
+    {
+      "question": "Difference between total income and total expenses",
+      "sql": "SELECT SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) - SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) AS net_balance FROM sheet",
+      "columns": [
+        "net_balance"
+      ],
+      "rows": [
+        [
+          6113
+        ]
+      ]
+    }
+  ],
+  "sales": [
+    {
+      "question": "Average revenue per unit by region",
+      "sql": "SELECT region, ROUND(1.0 * SUM(revenue) / NULLIF(SUM(units), 0), 4) AS revenue_per_unit FROM sheet GROUP BY region ORDER BY revenue_per_unit DESC, region",
+      "columns": [
+        "region",
+        "revenue_per_unit"
+      ],
+      "rows": [
+        [
+          "West",
+          200.1496
+        ],
+        [
+          "South",
+          200.1339
+        ],
+        [
+          "Central",
+          200.0598
+        ],
+        [
+          "North",
+          200.0348
+        ],
+        [
+          "East",
+          200.0
+        ]
+      ]
+    },
+    {
+      "question": "Top 2 regions by total revenue",
+      "sql": "SELECT region, SUM(revenue) AS total_revenue FROM sheet GROUP BY region ORDER BY total_revenue DESC, region LIMIT 2",
+      "columns": [
+        "region",
+        "total_revenue"
+      ],
+      "rows": [
+        [
+          "East",
+          644000
+        ],
+        [
+          "North",
+          574500
+        ]
+      ]
+    },
+    {
+      "question": "Regions where total revenue exceeds 500000",
+      "sql": "SELECT region, SUM(revenue) AS total_revenue FROM sheet GROUP BY region HAVING SUM(revenue) > 500000 ORDER BY total_revenue DESC, region",
+      "columns": [
+        "region",
+        "total_revenue"
+      ],
+      "rows": [
+        [
+          "East",
+          644000
+        ],
+        [
+          "North",
+          574500
+        ]
+      ]
+    },
+    {
+      "question": "The quarter with the highest total revenue across all regions",
+      "sql": "SELECT quarter, SUM(revenue) AS total_revenue FROM sheet GROUP BY quarter ORDER BY total_revenue DESC, quarter LIMIT 1",
+      "columns": [
+        "quarter",
+        "total_revenue"
+      ],
+      "rows": [
+        [
+          "Q4",
+          690400
+        ]
+      ]
+    },
+    {
+      "question": "Percentage of total revenue contributed by each region",
+      "sql": "SELECT region, ROUND(100.0 * SUM(revenue) / NULLIF((SELECT SUM(revenue) FROM sheet), 0), 2) AS revenue_percent FROM sheet GROUP BY region ORDER BY revenue_percent DESC, region",
+      "columns": [
+        "region",
+        "revenue_percent"
+      ],
+      "rows": [
+        [
+          "East",
+          26.8
+        ],
+        [
+          "North",
+          23.91
+        ],
+        [
+          "South",
+          18.66
+        ],
+        [
+          "West",
+          16.71
+        ],
+        [
+          "Central",
+          13.92
+        ]
+      ]
+    },
+    {
+      "question": "Region with the best revenue per unit ratio",
+      "sql": "SELECT region, ROUND(1.0 * SUM(revenue) / NULLIF(SUM(units), 0), 4) AS revenue_per_unit FROM sheet GROUP BY region ORDER BY 1.0 * SUM(revenue) / NULLIF(SUM(units), 0) DESC, region LIMIT 1",
+      "columns": [
+        "region",
+        "revenue_per_unit"
+      ],
+      "rows": [
+        [
+          "West",
+          200.1496
+        ]
+      ]
+    },
+    {
+      "question": "Total revenue and total units by region having units over 2000",
+      "sql": "SELECT region, SUM(revenue) AS total_revenue, SUM(units) AS total_units FROM sheet GROUP BY region HAVING SUM(units) > 2000 ORDER BY total_revenue DESC, region",
+      "columns": [
+        "region",
+        "total_revenue",
+        "total_units"
+      ],
+      "rows": [
+        [
+          "East",
+          644000,
+          3220
+        ],
+        [
+          "North",
+          574500,
+          2872
+        ],
+        [
+          "South",
+          448300,
+          2240
+        ],
+        [
+          "West",
+          401500,
+          2006
+        ]
+      ]
+    },
+    {
+      "question": "The single region and quarter with the highest revenue",
+      "sql": "SELECT region, quarter, revenue FROM sheet ORDER BY revenue DESC, region, quarter LIMIT 1",
+      "columns": [
+        "region",
+        "quarter",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "East",
+          "Q4",
+          178400
+        ]
+      ]
+    },
+    {
+      "question": "Average units per region ordered by total revenue descending",
+      "sql": "SELECT region, ROUND(AVG(units), 2) AS average_units FROM sheet GROUP BY region ORDER BY SUM(revenue) DESC, region",
+      "columns": [
+        "region",
+        "average_units"
+      ],
+      "rows": [
+        [
+          "East",
+          805.0
+        ],
+        [
+          "North",
+          718.0
+        ],
+        [
+          "South",
+          560.0
+        ],
+        [
+          "West",
+          501.5
+        ],
+        [
+          "Central",
+          418.0
+        ]
+      ]
+    },
+    {
+      "question": "Regions whose total revenue is above the overall average",
+      "sql": "WITH totals AS (SELECT region, SUM(revenue) AS total_revenue FROM sheet GROUP BY region) SELECT region, total_revenue FROM totals WHERE total_revenue > (SELECT AVG(total_revenue) FROM totals) ORDER BY total_revenue DESC, region",
+      "columns": [
+        "region",
+        "total_revenue"
+      ],
+      "rows": [
+        [
+          "East",
+          644000
+        ],
+        [
+          "North",
+          574500
+        ]
+      ]
+    }
+  ],
+  "students": [
+    {
+      "question": "Students whose average grade is above 85",
+      "sql": "SELECT name, ROUND(AVG(grade), 2) AS average_grade FROM sheet GROUP BY name HAVING AVG(grade) > 85 ORDER BY average_grade DESC, name",
+      "columns": [
+        "name",
+        "average_grade"
+      ],
+      "rows": [
+        [
+          "Priya",
+          92.0
+        ],
+        [
+          "Aisha",
+          87.67
+        ],
+        [
+          "Nina",
+          86.67
+        ]
+      ]
+    },
+    {
+      "question": "Top 3 students by average grade",
+      "sql": "SELECT name, ROUND(AVG(grade), 2) AS average_grade FROM sheet GROUP BY name ORDER BY average_grade DESC, name LIMIT 3",
+      "columns": [
+        "name",
+        "average_grade"
+      ],
+      "rows": [
+        [
+          "Priya",
+          92.0
+        ],
+        [
+          "Aisha",
+          87.67
+        ],
+        [
+          "Nina",
+          86.67
+        ]
+      ]
+    },
+    {
+      "question": "The subject with the highest average grade",
+      "sql": "SELECT subject, ROUND(AVG(grade), 2) AS average_grade FROM sheet GROUP BY subject ORDER BY AVG(grade) DESC, subject LIMIT 1",
+      "columns": [
+        "subject",
+        "average_grade"
+      ],
+      "rows": [
+        [
+          "Math",
+          81.63
+        ]
+      ]
+    },
+    {
+      "question": "Students who scored above 90 in at least one subject",
+      "sql": "SELECT DISTINCT name FROM sheet WHERE grade > 90 ORDER BY name",
+      "columns": [
+        "name"
+      ],
+      "rows": [
+        [
+          "Aisha"
+        ],
+        [
+          "Priya"
+        ]
+      ]
+    },
+    {
+      "question": "Average grade by subject for year 2026 only",
+      "sql": "SELECT subject, ROUND(AVG(grade), 2) AS average_grade FROM sheet WHERE year = 2026 GROUP BY subject ORDER BY subject",
+      "columns": [
+        "subject",
+        "average_grade"
+      ],
+      "rows": [
+        [
+          "Chemistry",
+          80.6
+        ],
+        [
+          "Math",
+          83.6
+        ],
+        [
+          "Physics",
+          81.6
+        ]
+      ]
+    },
+    {
+      "question": "The highest and lowest grade for each subject",
+      "sql": "SELECT subject, MAX(grade) AS highest_grade, MIN(grade) AS lowest_grade FROM sheet GROUP BY subject ORDER BY subject",
+      "columns": [
+        "subject",
+        "highest_grade",
+        "lowest_grade"
+      ],
+      "rows": [
+        [
+          "Chemistry",
+          89,
+          69
+        ],
+        [
+          "Math",
+          95,
+          68
+        ],
+        [
+          "Physics",
+          92,
+          65
+        ]
+      ]
+    },
+    {
+      "question": "Students ranked by total grade across all subjects",
+      "sql": "WITH totals AS (SELECT name, SUM(grade) AS total_grade FROM sheet GROUP BY name) SELECT name, total_grade, DENSE_RANK() OVER (ORDER BY total_grade DESC) AS rank FROM totals ORDER BY rank, name",
+      "columns": [
+        "name",
+        "total_grade",
+        "rank"
+      ],
+      "rows": [
+        [
+          "Priya",
+          276,
+          1
+        ],
+        [
+          "Aisha",
+          263,
+          2
+        ],
+        [
+          "Nina",
+          260,
+          3
+        ],
+        [
+          "Sofia",
+          250,
+          4
+        ],
+        [
+          "Omar",
+          237,
+          5
+        ],
+        [
+          "Marco",
+          226,
+          6
+        ],
+        [
+          "Daniel",
+          214,
+          7
+        ],
+        [
+          "Liam",
+          207,
+          8
+        ]
+      ]
+    },
+    {
+      "question": "Subjects where the average grade is below 80",
+      "sql": "SELECT subject, ROUND(AVG(grade), 2) AS average_grade FROM sheet GROUP BY subject HAVING AVG(grade) < 80 ORDER BY average_grade, subject",
+      "columns": [
+        "subject",
+        "average_grade"
+      ],
+      "rows": []
+    },
+    {
+      "question": "Difference between each student's best and worst grade",
+      "sql": "SELECT name, MAX(grade) - MIN(grade) AS grade_range FROM sheet GROUP BY name ORDER BY grade_range DESC, name",
+      "columns": [
+        "name",
+        "grade_range"
+      ],
+      "rows": [
+        [
+          "Marco",
+          12
+        ],
+        [
+          "Sofia",
+          9
+        ],
+        [
+          "Aisha",
+          7
+        ],
+        [
+          "Liam",
+          7
+        ],
+        [
+          "Daniel",
+          6
+        ],
+        [
+          "Nina",
+          6
+        ],
+        [
+          "Priya",
+          6
+        ],
+        [
+          "Omar",
+          4
+        ]
+      ]
+    },
+    {
+      "question": "Number of students scoring above 85 in each subject",
+      "sql": "SELECT subject, COUNT(DISTINCT CASE WHEN grade > 85 THEN name END) AS students_above_85 FROM sheet GROUP BY subject ORDER BY subject",
+      "columns": [
+        "subject",
+        "students_above_85"
+      ],
+      "rows": [
+        [
+          "Chemistry",
+          3
+        ],
+        [
+          "Math",
+          3
+        ],
+        [
+          "Physics",
+          2
+        ]
+      ]
+    }
+  ]
+}

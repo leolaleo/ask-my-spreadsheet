@@ -1,0 +1,747 @@
+{
+  "runtime": "llama-cpp-python 0.3.16",
+  "datasets": {
+    "budget": [
+      {
+        "question": "Total expenses by category where the total is more than 500",
+        "sql": "SELECT SUM(amount) FROM sheet WHERE type = \"expense\" AND amount > 500 AND category = \"category\"",
+        "columns": [
+          "SUM(amount)"
+        ],
+        "rows": [
+          [
+            4350
+          ]
+        ]
+      },
+      {
+        "question": "Top 3 categories by total expense",
+        "sql": "SELECT category, SUM(amount) FROM sheet GROUP BY category ORDER BY SUM(amount) DESC LIMIT 3",
+        "columns": [
+          "category",
+          "SUM(amount)"
+        ],
+        "rows": [
+          [
+            "Salary",
+            12600
+          ],
+          [
+            "Rent",
+            4350
+          ],
+          [
+            "Groceries",
+            1606
+          ]
+        ]
+      },
+      {
+        "question": "Net balance of total income minus total expenses",
+        "sql": "SELECT SUM(amount) - SUM(type) FROM sheet WHERE category = \"income\"",
+        "columns": [
+          "SUM(amount) - SUM(type)"
+        ],
+        "rows": [
+          [
+            null
+          ]
+        ]
+      },
+      {
+        "question": "Categories where average expense is above 200",
+        "sql": "SELECT date FROM sheet WHERE amount > 200 AND type = \"expense\"",
+        "columns": [
+          "date"
+        ],
+        "rows": [
+          [
+            "2026-01-05"
+          ],
+          [
+            "2026-01-07"
+          ],
+          [
+            "2026-01-22"
+          ],
+          [
+            "2026-01-28"
+          ],
+          [
+            "2026-02-05"
+          ],
+          [
+            "2026-02-08"
+          ],
+          [
+            "2026-02-23"
+          ],
+          [
+            "2026-03-05"
+          ],
+          [
+            "2026-03-09"
+          ],
+          [
+            "2026-03-27"
+          ]
+        ]
+      },
+      {
+        "question": "Percentage of total expenses spent on rent",
+        "sql": "SELECT SUM(amount) * 100 / type FROM sheet WHERE category = \"Rent\"",
+        "columns": [
+          "SUM(amount) * 100 / type"
+        ],
+        "rows": [
+          [
+            null
+          ]
+        ]
+      },
+      {
+        "question": "Total expenses for each month ordered by month",
+        "sql": "SELECT date, SUM(amount) FROM sheet WHERE type = \"expense\" GROUP BY date ORDER BY date",
+        "columns": [
+          "date",
+          "SUM(amount)"
+        ],
+        "rows": [
+          [
+            "2026-01-05",
+            1450
+          ],
+          [
+            "2026-01-07",
+            320
+          ],
+          [
+            "2026-01-09",
+            185
+          ],
+          [
+            "2026-01-12",
+            96
+          ],
+          [
+            "2026-01-15",
+            70
+          ],
+          [
+            "2026-01-22",
+            288
+          ],
+          [
+            "2026-01-25",
+            54
+          ],
+          [
+            "2026-01-28",
+            210
+          ],
+          [
+            "2026-02-05",
+            1450
+          ],
+          [
+            "2026-02-08",
+            342
+          ],
+          [
+            "2026-02-10",
+            172
+          ],
+          [
+            "2026-02-14",
+            128
+          ],
+          [
+            "2026-02-17",
+            82
+          ],
+          [
+            "2026-02-23",
+            301
+          ],
+          [
+            "2026-02-26",
+            61
+          ],
+          [
+            "2026-03-05",
+            1450
+          ],
+          [
+            "2026-03-09",
+            355
+          ],
+          [
+            "2026-03-12",
+            198
+          ],
+          [
+            "2026-03-16",
+            110
+          ],
+          [
+            "2026-03-21",
+            75
+          ],
+          [
+            "2026-03-27",
+            240
+          ]
+        ]
+      },
+      {
+        "question": "The category with the highest single expense",
+        "sql": "SELECT date FROM sheet WHERE amount = (SELECT MAX(amount) FROM sheet WHERE type = 'expense') AND category = 'expense'",
+        "columns": [
+          "date"
+        ],
+        "rows": []
+      },
+      {
+        "question": "Average expense per transaction by category ordered descending",
+        "sql": "SELECT AVG(amount), category FROM sheet GROUP BY category ORDER BY AVG(amount) DESC",
+        "columns": [
+          "AVG(amount)",
+          "category"
+        ],
+        "rows": [
+          [
+            4200.0,
+            "Salary"
+          ],
+          [
+            1450.0,
+            "Rent"
+          ],
+          [
+            575.0,
+            "Freelance"
+          ],
+          [
+            321.2,
+            "Groceries"
+          ],
+          [
+            240.0,
+            "Healthcare"
+          ],
+          [
+            210.0,
+            "Insurance"
+          ],
+          [
+            185.0,
+            "Utilities"
+          ],
+          [
+            111.33333333333333,
+            "Dining"
+          ],
+          [
+            75.66666666666667,
+            "Transport"
+          ],
+          [
+            57.5,
+            "Entertainment"
+          ]
+        ]
+      },
+      {
+        "question": "Count of expense transactions by category having more than two",
+        "sql": "SELECT COUNT(date) FROM sheet WHERE amount > 2 AND type = 'expense' AND category = 'expense'",
+        "columns": [
+          "COUNT(date)"
+        ],
+        "rows": [
+          [
+            0
+          ]
+        ]
+      },
+      {
+        "question": "Difference between total income and total expenses",
+        "sql": "SELECT SUM(amount) FROM sheet WHERE type = \"income\" - SUM(amount) FROM sheet WHERE category = \"expenses\"",
+        "error": "near \"FROM\": syntax error"
+      }
+    ],
+    "sales": [
+      {
+        "question": "Average revenue per unit by region",
+        "sql": "SELECT region, AVG(revenue) FROM sheet GROUP BY region",
+        "columns": [
+          "region",
+          "AVG(revenue)"
+        ],
+        "rows": [
+          [
+            "Central",
+            83625.0
+          ],
+          [
+            "East",
+            161000.0
+          ],
+          [
+            "North",
+            143625.0
+          ],
+          [
+            "South",
+            112075.0
+          ],
+          [
+            "West",
+            100375.0
+          ]
+        ]
+      },
+      {
+        "question": "Top 2 regions by total revenue",
+        "sql": "SELECT region FROM sheet ORDER BY revenue DESC LIMIT 2",
+        "columns": [
+          "region"
+        ],
+        "rows": [
+          [
+            "East"
+          ],
+          [
+            "North"
+          ]
+        ]
+      },
+      {
+        "question": "Regions where total revenue exceeds 500000",
+        "sql": "SELECT region FROM sheet WHERE revenue > 500000 AND units > 0",
+        "columns": [
+          "region"
+        ],
+        "rows": []
+      },
+      {
+        "question": "The quarter with the highest total revenue across all regions",
+        "sql": "SELECT MAX(quarter) FROM sheet WHERE revenue = SUM(revenue) AND units = 1",
+        "error": "misuse of aggregate: SUM()"
+      },
+      {
+        "question": "Percentage of total revenue contributed by each region",
+        "sql": "SELECT region, SUM(revenue) FROM sheet GROUP BY region",
+        "columns": [
+          "region",
+          "SUM(revenue)"
+        ],
+        "rows": [
+          [
+            "Central",
+            334500
+          ],
+          [
+            "East",
+            644000
+          ],
+          [
+            "North",
+            574500
+          ],
+          [
+            "South",
+            448300
+          ],
+          [
+            "West",
+            401500
+          ]
+        ]
+      },
+      {
+        "question": "Region with the best revenue per unit ratio",
+        "sql": "SELECT region FROM sheet ORDER BY revenue / units DESC LIMIT 1",
+        "columns": [
+          "region"
+        ],
+        "rows": [
+          [
+            "North"
+          ]
+        ]
+      },
+      {
+        "question": "Total revenue and total units by region having units over 2000",
+        "sql": "SELECT SUM(revenue), SUM(units) FROM sheet WHERE units > 2000",
+        "columns": [
+          "SUM(revenue)",
+          "SUM(units)"
+        ],
+        "rows": [
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "question": "The single region and quarter with the highest revenue",
+        "sql": "SELECT region, quarter, MAX(revenue) FROM sheet GROUP BY region, quarter",
+        "columns": [
+          "region",
+          "quarter",
+          "MAX(revenue)"
+        ],
+        "rows": [
+          [
+            "Central",
+            "Q1",
+            76200
+          ],
+          [
+            "Central",
+            "Q2",
+            82800
+          ],
+          [
+            "Central",
+            "Q3",
+            79900
+          ],
+          [
+            "Central",
+            "Q4",
+            95600
+          ],
+          [
+            "East",
+            "Q1",
+            154600
+          ],
+          [
+            "East",
+            "Q2",
+            149200
+          ],
+          [
+            "East",
+            "Q3",
+            161800
+          ],
+          [
+            "East",
+            "Q4",
+            178400
+          ],
+          [
+            "North",
+            "Q1",
+            128000
+          ],
+          [
+            "North",
+            "Q2",
+            142500
+          ],
+          [
+            "North",
+            "Q3",
+            137800
+          ],
+          [
+            "North",
+            "Q4",
+            166200
+          ],
+          [
+            "South",
+            "Q1",
+            98400
+          ],
+          [
+            "South",
+            "Q2",
+            105300
+          ],
+          [
+            "South",
+            "Q3",
+            112700
+          ],
+          [
+            "South",
+            "Q4",
+            131900
+          ],
+          [
+            "West",
+            "Q1",
+            87600
+          ],
+          [
+            "West",
+            "Q2",
+            94100
+          ],
+          [
+            "West",
+            "Q3",
+            101500
+          ],
+          [
+            "West",
+            "Q4",
+            118300
+          ]
+        ]
+      },
+      {
+        "question": "Average units per region ordered by total revenue descending",
+        "sql": "SELECT AVG(revenue), region FROM sheet GROUP BY region ORDER BY SUM(revenue) DESC",
+        "columns": [
+          "AVG(revenue)",
+          "region"
+        ],
+        "rows": [
+          [
+            161000.0,
+            "East"
+          ],
+          [
+            143625.0,
+            "North"
+          ],
+          [
+            112075.0,
+            "South"
+          ],
+          [
+            100375.0,
+            "West"
+          ],
+          [
+            83625.0,
+            "Central"
+          ]
+        ]
+      },
+      {
+        "question": "Regions whose total revenue is above the overall average",
+        "sql": "SELECT region FROM sheet WHERE revenue > (SELECT SUM(revenue) FROM sheet) AND units > (SELECT SUM(units) FROM sheet)",
+        "columns": [
+          "region"
+        ],
+        "rows": []
+      }
+    ],
+    "students": [
+      {
+        "question": "Students whose average grade is above 85",
+        "sql": "SELECT name FROM sheet WHERE grade > 85 AND year = 2",
+        "columns": [
+          "name"
+        ],
+        "rows": []
+      },
+      {
+        "question": "Top 3 students by average grade",
+        "sql": "SELECT name FROM sheet ORDER BY grade DESC LIMIT 3",
+        "columns": [
+          "name"
+        ],
+        "rows": [
+          [
+            "Priya"
+          ],
+          [
+            "Priya"
+          ],
+          [
+            "Aisha"
+          ]
+        ]
+      },
+      {
+        "question": "The subject with the highest average grade",
+        "sql": "SELECT name FROM sheet WHERE grade = (SELECT MAX(grade) FROM sheet) AND year = (SELECT MAX(year) FROM sheet)",
+        "columns": [
+          "name"
+        ],
+        "rows": [
+          [
+            "Priya"
+          ]
+        ]
+      },
+      {
+        "question": "Students who scored above 90 in at least one subject",
+        "sql": "SELECT name FROM sheet WHERE grade > 90 AND year > 0 AND subject IN (1, 2, 3, 4, 5)",
+        "columns": [
+          "name"
+        ],
+        "rows": []
+      },
+      {
+        "question": "Average grade by subject for year 2026 only",
+        "sql": "SELECT AVG(grade) FROM sheet WHERE subject = \"Mathematics\" AND grade > 0 AND year = 2026",
+        "columns": [
+          "AVG(grade)"
+        ],
+        "rows": [
+          [
+            null
+          ]
+        ]
+      },
+      {
+        "question": "The highest and lowest grade for each subject",
+        "sql": "SELECT name, subject, MAX(grade), MIN(grade) FROM sheet GROUP BY subject",
+        "columns": [
+          "name",
+          "subject",
+          "MAX(grade)",
+          "MIN(grade)"
+        ],
+        "rows": [
+          [
+            "Marco",
+            "Chemistry",
+            89,
+            69
+          ],
+          [
+            "Daniel",
+            "Math",
+            95,
+            68
+          ],
+          [
+            "Liam",
+            "Physics",
+            92,
+            65
+          ]
+        ]
+      },
+      {
+        "question": "Students ranked by total grade across all subjects",
+        "sql": "SELECT name FROM sheet WHERE grade = (SELECT MAX(grade) FROM sheet) AND year = (SELECT MAX(year) FROM sheet)",
+        "columns": [
+          "name"
+        ],
+        "rows": [
+          [
+            "Priya"
+          ]
+        ]
+      },
+      {
+        "question": "Subjects where the average grade is below 80",
+        "sql": "SELECT name FROM sheet WHERE grade < 80 AND year > 0",
+        "columns": [
+          "name"
+        ],
+        "rows": [
+          [
+            "Marco"
+          ],
+          [
+            "Marco"
+          ],
+          [
+            "Daniel"
+          ],
+          [
+            "Daniel"
+          ],
+          [
+            "Daniel"
+          ],
+          [
+            "Sofia"
+          ],
+          [
+            "Liam"
+          ],
+          [
+            "Liam"
+          ],
+          [
+            "Liam"
+          ],
+          [
+            "Omar"
+          ],
+          [
+            "Omar"
+          ]
+        ]
+      },
+      {
+        "question": "Difference between each student's best and worst grade",
+        "sql": "SELECT MIN(grade), MAX(grade) FROM sheet",
+        "columns": [
+          "MIN(grade)",
+          "MAX(grade)"
+        ],
+        "rows": [
+          [
+            65,
+            95
+          ]
+        ]
+      },
+      {
+        "question": "Number of students scoring above 85 in each subject",
+        "sql": "SELECT name, subject, COUNT(*) FROM sheet WHERE grade > 85 AND year > 0 GROUP BY name, subject",
+        "columns": [
+          "name",
+          "subject",
+          "COUNT(*)"
+        ],
+        "rows": [
+          [
+            "Aisha",
+            "Chemistry",
+            1
+          ],
+          [
+            "Aisha",
+            "Math",
+            1
+          ],
+          [
+            "Nina",
+            "Chemistry",
+            1
+          ],
+          [
+            "Nina",
+            "Physics",
+            1
+          ],
+          [
+            "Priya",
+            "Chemistry",
+            1
+          ],
+          [
+            "Priya",
+            "Math",
+            1
+          ],
+          [
+            "Priya",
+            "Physics",
+            1
+          ],
+          [
+            "Sofia",
+            "Math",
+            1
+          ]
+        ]
+      }
+    ]
+  }
+}

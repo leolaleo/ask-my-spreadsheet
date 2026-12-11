@@ -1,0 +1,7 @@
+*.gguf
+askmysheet-lora/
+askmysheet-merged/
+llama.cpp/
+.ipynb_checkpoints/
+__pycache__/
+local-gguf-results.json

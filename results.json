@@ -1,0 +1,126 @@
+{
+  "base_model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "dataset": "b-mc2/sql-create-context",
+  "n_train": 4000,
+  "n_eval": 300,
+  "metrics": {
+    "base": {
+      "exec_acc": 48.3,
+      "invalid_rate": 8.3
+    },
+    "fine_tuned": {
+      "exec_acc": 85.7,
+      "invalid_rate": 3.7
+    }
+  },
+  "examples": [
+    {
+      "question": "Name the distance from north",
+      "schema": "CREATE TABLE table_197286_4 (distance VARCHAR, direction VARCHAR)",
+      "gold": "SELECT distance FROM table_197286_4 WHERE direction = \"North\"",
+      "base_pred": "SELECT distance FROM table_197286_4 WHERE direction = 'north'",
+      "base_correct": false,
+      "ft_pred": "SELECT distance FROM table_197286_4 WHERE direction = \"North\"",
+      "ft_correct": true
+    },
+    {
+      "question": "The winning team of the race, los angeles times 500 is who?",
+      "schema": "CREATE TABLE table_10706879_3 (winning_team VARCHAR, name VARCHAR)",
+      "gold": "SELECT winning_team FROM table_10706879_3 WHERE name = \"Los Angeles Times 500\"",
+      "base_pred": "SELECT winning_team FROM table_10706879_3 WHERE name = 'Los Angeles Times 500'",
+      "base_correct": true,
+      "ft_pred": "SELECT winning_team FROM table_10706879_3 WHERE name = \"Los Angeles Times 500\"",
+      "ft_correct": true
+    },
+    {
+      "question": "On what day was a game played at Reese Smith Field, with a score of 4-3?",
+      "schema": "CREATE TABLE table_name_14 (date VARCHAR, score VARCHAR, site_stadium VARCHAR)",
+      "gold": "SELECT date FROM table_name_14 WHERE score = \"4-3\" AND site_stadium = \"reese smith field\"",
+      "base_pred": "SELECT date FROM table_name_14 WHERE site_stadium = 'Reese Smith Field' AND score = '4-3'",
+      "base_correct": true,
+      "ft_pred": "SELECT date FROM table_name_14 WHERE score = \"4-3\" AND site_stadium = \"reese smith field\"",
+      "ft_correct": true
+    },
+    {
+      "question": "How many laps were timed at +1:02.315?",
+      "schema": "CREATE TABLE table_name_75 (laps VARCHAR, time_retired VARCHAR)",
+      "gold": "SELECT COUNT(laps) FROM table_name_75 WHERE time_retired = \"+1:02.315\"",
+      "base_pred": "SELECT COUNT(*) FROM table_name_75 WHERE time_retired LIKE '+1:02.315%'",
+      "base_correct": true,
+      "ft_pred": "SELECT laps FROM table_name_75 WHERE time_retired = \"+1:02.315\"",
+      "ft_correct": false
+    },
+    {
+      "question": "What is the first episode number?",
+      "schema": "CREATE TABLE table_15187735_20 (episode INTEGER)",
+      "gold": "SELECT MIN(episode) FROM table_15187735_20",
+      "base_pred": "SELECT episode FROM table_15187735_20 ORDER BY episode ASC LIMIT 1",
+      "base_correct": true,
+      "ft_pred": "SELECT MIN(episode) FROM table_15187735_20",
+      "ft_correct": true
+    },
+    {
+      "question": "WHAT IS THE GROSS WITH A DIRECTOR OF RICHARD TUGGLE?",
+      "schema": "CREATE TABLE table_name_73 (gross VARCHAR, director VARCHAR)",
+      "gold": "SELECT gross FROM table_name_73 WHERE director = \"richard tuggle\"",
+      "base_pred": "SELECT gross FROM table_name_73 WHERE director = 'Richard Tuggle'",
+      "base_correct": false,
+      "ft_pred": "SELECT gross FROM table_name_73 WHERE director = \"richard tuggle\"",
+      "ft_correct": true
+    },
+    {
+      "question": "who is the web client when the client is x and the project is goto servers vnc java server (gsvncj)?",
+      "schema": "CREATE TABLE table_name_18 (Web VARCHAR, client VARCHAR, project VARCHAR)",
+      "gold": "SELECT Web AS client FROM table_name_18 WHERE client = \"x\" AND project = \"goto servers vnc java server (gsvncj)\"",
+      "base_pred": "SELECT Web FROM table_name_18 WHERE client = 'x' AND project = 'goto servers vnc java server (gsvncj)'",
+      "base_correct": true,
+      "ft_pred": "SELECT Web FROM table_name_18 WHERE client = \"x\" AND project = \"goto servers vnc java server (gsvncj)\"",
+      "ft_correct": true
+    },
+    {
+      "question": "What vehicle has an epa highway fuel economy of 109 mpg-e?",
+      "schema": "CREATE TABLE table_20549371_3 (vehicle VARCHAR, epa_rated_highway_fuel_economy VARCHAR)",
+      "gold": "SELECT vehicle FROM table_20549371_3 WHERE epa_rated_highway_fuel_economy = \"109 mpg-e\"",
+      "base_pred": "SELECT vehicle FROM table_20549371_3 WHERE epa_rated_highway_fuel_economy = '109 mpg-e'",
+      "base_correct": true,
+      "ft_pred": "SELECT vehicle FROM table_20549371_3 WHERE epa_rated_highway_fuel_economy = \"109 mpg-e\"",
+      "ft_correct": true
+    },
+    {
+      "question": "When yakup \u015fener is the athlete what is the round of 32?",
+      "schema": "CREATE TABLE table_27294107_11 (round_of_32 VARCHAR, athlete VARCHAR)",
+      "gold": "SELECT round_of_32 FROM table_27294107_11 WHERE athlete = \"Yakup \u015eener\"",
+      "base_pred": "SELECT round_of_32 FROM table_27294107_11 WHERE athlete = 'yakup \u015fener'",
+      "base_correct": false,
+      "ft_pred": "SELECT round_of_32 FROM table_27294107_11 WHERE athlete = \"Yakup \u015eener\"",
+      "ft_correct": true
+    },
+    {
+      "question": "What is the length of the highway with junctions i-35 us 83 and named us 83 bus.?",
+      "schema": "CREATE TABLE table_name_25 (length VARCHAR, junctions VARCHAR, route_name VARCHAR)",
+      "gold": "SELECT length FROM table_name_25 WHERE junctions = \"i-35 us 83\" AND route_name = \"us 83 bus.\"",
+      "base_pred": "SELECT length FROM table_name_25 WHERE junctions = 'i-35' AND route_name = 'us 83' AND route_name = 'bus'",
+      "base_correct": true,
+      "ft_pred": "SELECT length FROM table_name_25 WHERE junctions = \"i-35 us 83\" AND route_name = \"us 83 bus\"",
+      "ft_correct": true
+    },
+    {
+      "question": "How many points did Bob Gerard Racing have in 1965?",
+      "schema": "CREATE TABLE table_name_37 (points VARCHAR, entrant VARCHAR, year VARCHAR)",
+      "gold": "SELECT points FROM table_name_37 WHERE entrant = \"bob gerard racing\" AND year = 1965",
+      "base_pred": "SELECT points FROM table_name_37 WHERE entrant = 'Bob Gerard Racing' AND year = '1965'",
+      "base_correct": true,
+      "ft_pred": "SELECT points FROM table_name_37 WHERE entrant = \"bob gerald racing\" AND year = 1965",
+      "ft_correct": true
+    },
+    {
+      "question": "What is the set 1 score when the total is 85\u2013101?",
+      "schema": "CREATE TABLE table_name_92 (set_1 VARCHAR, total VARCHAR)",
+      "gold": "SELECT set_1 FROM table_name_92 WHERE total = \"85\u2013101\"",
+      "base_pred": "SELECT set_1 FROM table_name_92 WHERE total BETWEEN 85 AND 101",
+      "base_correct": false,
+      "ft_pred": "SELECT set_1 FROM table_name_92 WHERE total = \"85\u2013101\"",
+      "ft_correct": true
+    }
+  ]
+}

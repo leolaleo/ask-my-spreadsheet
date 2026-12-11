@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="584" viewBox="0 0 1060 584" role="img" aria-labelledby="title desc">
+<title id="title">How Ask My Spreadsheet writes a query</title>
+<desc id="desc">The question and table schema are tokenized and embedded. The Qwen decoder has 24 transformer blocks. Each combines grouped-query causal attention and a gated feed-forward network with normalization and residual connections. The output head predicts the next SQL token. During tuning, rank-16 LoRA adapters update the attention and feed-forward projections. These adapters are merged and exported as Q8_0 GGUF for Ollama.</desc>
+<defs>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#f2e5d5" stroke-opacity=".045"/></pattern>
+  <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#f9a66e" stroke-width="1.4"/></marker>
+  <style>
+    .sans{font-family:Inter,'DejaVu Sans',sans-serif;}
+    .mono{font-family:'DejaVu Sans Mono',monospace;}
+    .title{font-weight:700;fill:#fff5e9;}
+    .sub{fill:#d9cbbd;}
+    .accent{fill:#ffb584;}
+    .wire{fill:none;stroke:#f9a66e;stroke-width:2;marker-end:url(#tip);}
+    .box{fill:#252324;stroke:#65544c;stroke-width:1.5;}
+  </style>
+</defs>
+<rect width="1060" height="584" rx="20" fill="#191819"/>
+<rect width="1060" height="584" rx="20" fill="url(#grid)"/>
+<g class="sans">
+  <text x="36" y="54" font-size="34" class="title">How the model writes a query</text>
+  <text x="36" y="86" font-size="17.5" class="sub">Qwen2.5-Coder-0.5B-Instruct learns to produce SQLite from a question and its table schema.</text>
+</g>
+<rect x="36" y="178" width="217" height="139" rx="14" class="box"/>
+<g class="sans"><text x="55" y="210" font-size="20" class="title">Schema + question</text>
+  <text x="55" y="241" font-size="16" class="sub">Chat template</text>
+  <text x="55" y="266" font-size="16" class="sub">Tokenization</text>
+  <text x="55" y="291" font-size="16" class="sub">896-wide embeddings</text></g>
+<path class="wire" d="M254 248H301"/>
+<rect x="304" y="117" width="444" height="282" rx="17" fill="#31251f" stroke="#d69363" stroke-width="1.6"/>
+<g class="sans"><text x="326" y="152" font-size="23" class="title">Decoder block</text></g>
+<rect x="626" y="130" width="100" height="30" rx="15" fill="#52372a"/>
+<text x="676" y="151" text-anchor="middle" font-size="14" class="mono accent">×24 layers</text>
+<rect x="326" y="174" width="400" height="72" rx="10" fill="#211e1e" stroke="#725440"/>
+<g class="sans"><text x="345" y="201" font-size="18" class="title">Causal grouped-query attention</text>
+  <text x="345" y="226" font-size="15.5" class="sub">14 query heads · 2 key/value heads · RoPE</text></g>
+<path class="wire" d="M526 248V265"/>
+<rect x="326" y="269" width="400" height="71" rx="10" fill="#211e1e" stroke="#725440"/>
+<g class="sans"><text x="345" y="296" font-size="18" class="title">Gated feed-forward network</text>
+  <text x="345" y="321" font-size="15.5" class="sub">896 → 4,864 → 896 features</text>
+  <text x="326" y="369" font-size="15.5" class="sub">RMSNorm and residual paths in each block</text></g>
+<path class="wire" d="M749 248H792"/>
+<rect x="796" y="178" width="228" height="139" rx="14" class="box"/>
+<g class="sans"><text x="815" y="210" font-size="20" class="title">Next SQL token</text>
+  <text x="815" y="241" font-size="16" class="sub">Final normalization</text>
+  <text x="815" y="266" font-size="16" class="sub">Vocabulary scores</text>
+  <text x="815" y="291" font-size="16" class="sub">Decode until stop</text></g>
+<line x1="36" x2="1024" y1="422" y2="422" stroke="#554b45"/>
+<g class="sans">
+  <text x="36" y="461" font-size="19" class="title">Training to deployment</text>
+  <text x="36" y="501" font-size="18" class="accent">LoRA adapters</text>
+  <text x="36" y="527" font-size="15.5" class="sub">Rank 16 on attention and</text>
+  <text x="36" y="550" font-size="15.5" class="sub">feed-forward projections</text>
+  <text x="411" y="501" font-size="18" class="accent">Merge weights</text>
+  <text x="411" y="527" font-size="15.5" class="sub">Fold learned updates into</text>
+  <text x="411" y="550" font-size="15.5" class="sub">the frozen FP16 base</text>
+  <text x="787" y="501" font-size="18" class="accent">Q8_0 GGUF</text>
+  <text x="787" y="527" font-size="15.5" class="sub">Quantized checkpoint for</text>
+  <text x="787" y="550" font-size="15.5" class="sub">local inference with Ollama</text>
+</g>
+<path class="wire" d="M285 510H369"/><path class="wire" d="M656 510H744"/>
+</svg>
